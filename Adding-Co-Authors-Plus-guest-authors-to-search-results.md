@@ -32,7 +32,12 @@ add_filter( 'searchpress_index_loop_args', function( $args ) {
 At this point, the guest authors should show up in our search results just fine. We just need to do a little template work to link to the posts page and display the bio. Of course, this will vary based on your theme, but if you started with underscores, it might look like this:
 
 1. Create a new `content-search-guest-author.php`:
-    ```html
+    ```php
+    <?php
+    global $coauthors_plus;
+    $guest_author = $coauthors_plus->guest_authors->get_guest_author_by( 'ID', get_the_ID() );
+    ?>
+
     <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
     	<header class="entry-header">
     		<?php the_title( sprintf( '<h1 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_author_posts_url( $guest_author->ID, $guest_author->user_nicename ) ) ), '</a></h1>' ); ?>
