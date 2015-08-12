@@ -1,6 +1,7 @@
 **TL;DR:** [[Crash Course]]
 
 **SearchPress Documentation**
+
 1. [[Getting Started]]
 2. [[Mapping and Indexing]]
 3. [[Customizing Site Search]]
