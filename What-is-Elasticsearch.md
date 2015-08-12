@@ -1,0 +1,1 @@
+[Elasticsearch](https://www.elastic.co/products/elasticsearch) is a free and open-source search and analytics platform. Elasticsearch is an entirely separate software platform from WordPress, and has no relationship to it (except through SearchPress). As with WordPress, you can install and run it yourself, or you can use a hosted turnkey service.
