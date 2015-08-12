@@ -1,6 +1,4 @@
-[**HOME**](Home) > [**Getting Started**](Getting-Started)
-
-[**Getting Started**](Getting-Started)
+**[[Home]] > [[Getting Started]]**
 
 1. [Overview](Getting-Started)
 2. [[What is Elasticsearch]]
