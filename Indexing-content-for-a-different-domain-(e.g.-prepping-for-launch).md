@@ -14,7 +14,11 @@ When SearchPress indexes posts, it includes permalinks. If you're using a tempor
 
 ```php
 add_filter( 'sp_post_pre_index', function( $post_data ) {
-	$post_data['permalink'] = str_replace( 'old.domain.com', 'new-domain.com', $post_data['permalink'] );
+	$post_data['permalink'] = str_replace(
+		'old.domain.com',
+		'new-domain.com',
+		$post_data['permalink']
+	);
 } );
 ```
 
