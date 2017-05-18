@@ -29,6 +29,10 @@ wp searchpress index --flush --put-mapping
 
 This will delete the current index if there is one (`--flush`), add the mapping (`--put-mapping`), and index all content. This will sync your content in batches of 2,000 by default, but you can control the batch size by setting the bulk flag, e.g. `--bulk=1000`. We found 2,000 to be a good default, but you may find that increasing or decreasing this will produce better results for your specific content. The command will report on its progress and try to estimate how much longer is left based on the overall average velocity.
 
+**Domain**
+
+SearchPress uses the current domain (specifically, `get_site_url()`) when interacting with Elasticsearch. When using WP-CLI, and depending on your host/wp-config/etc., if you don't explicitly set the `--url` flag, it's possible that the domain will not be the same in WP-CLI as it is when you visit the live site.
+
 ## Post Updates
 
 When a post or attachment is created or updated, it is automatically synced to Elasticsearch. When it is trashed/deleted, it is automatically removed from the Elasticsearch index.
