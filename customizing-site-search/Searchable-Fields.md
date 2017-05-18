@@ -1,5 +1,3 @@
-# Searchable Fields
-
 ## SearchPress Defaults
 
 By default, SearchPress searches for posts by title, excerpt, content, author name, categories, and tags. SearchPress boosts the importance of the title field and excerpt field to 3x and 2x the importance of the other fields, respectively.

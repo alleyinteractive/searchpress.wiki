@@ -1,5 +1,3 @@
-# Authentication
-
 If your Elasticsearch server requires some form of authentication, you may need to customize how SearchPress communicates with your Elasticsearch server.
 
 ## `SP_API` Singleton

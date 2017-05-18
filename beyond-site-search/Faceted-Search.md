@@ -1,5 +1,3 @@
-# Faceted Search
-
 Faceted search (aggregations) is one of the most powerful features Elasticsearch brings to the table. SearchPress makes it relatively easy to add aggregations to your search queries and then collect the resulting data to use in your search UI.
 
 Facets are defined with search args, and like many other customizations can be manipulated using the `sp_search_wp_query_args` filter. The arguments array takes a `'facets'` key, which takes an array of facet options. The format is `"label" => [ "type" => $type, "count" => ## ]` and the type can be `taxonomy`, `post_type`, `author`, or `date_histogram`.

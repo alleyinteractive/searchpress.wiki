@@ -1,5 +1,3 @@
-# Custom Indexing
-
 SearchPress' default indexing is very powerful and flexible and should cover most, if not all, of your needs. If you happen upon a circumstance where you need to add data to a post, SearchPress has a lot of flexibility to help you do what you need. Let's walk through an example to illustrate how you would customize the data that gets indexed in Elasticsearch.
 
 ## Store Search (1 of 3)

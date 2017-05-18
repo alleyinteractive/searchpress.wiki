@@ -1,5 +1,3 @@
-## Analyzers in SearchPress
-
 The default analyzer in SearchPress uses the standard tokenizer, set to English, with the following token filters (in order):
 
 * `standard`

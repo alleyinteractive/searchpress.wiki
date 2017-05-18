@@ -1,5 +1,3 @@
-# Mapping in SearchPress
-
 ## Mapping Overview
 
 As much as possible, we try to maintain a 1:1 relationship between the WordPress database data structure and the Elasticsearch schema. In some cases, we have to take some creative liberties due to the vastly different nature of how Elasticsearch searches for content (for instance, breaking the date fields into objects that contain various aspects of that date). Furthermore, while parent-child relationships are technically possible in Elasticsearch, they are not quite powerful and flexible enough to cover WordPress' needs, so we instead have to store relevant data within each post, like term and author data. While this increases our storage needs, it _significantly_ speeds up query time; disk space is cheap and time is expensive, so this is a worthwhile trade-off.

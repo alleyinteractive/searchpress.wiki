@@ -1,5 +1,3 @@
-# Disabling Site Search Integration
-
 When SearchPress is active and content indexed, site search is automatically upgraded to use Elasticsearch. If you want to use SearchPress but _do not_ want to replace site search to use Elasticsearch, there are two ways to accomplish that:
 
 1. Before `init` has run, the preferred route is:

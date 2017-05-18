@@ -1,4 +1,4 @@
-# Store Search (3 of 3)
+## Part 3 of 3
 
 The last part of our store search example, continued from part 1 in [[Custom Indexing]] and part 2 in [[Custom Mapping]], will be to implement search logic.
 

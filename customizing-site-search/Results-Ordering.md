@@ -1,5 +1,3 @@
-# Results Ordering
-
 By default, search results are ordered by relevance if there is a search term and by date if there isn't. To clarify, it's possible to have a search that isn't a _keyword search_, and for such searches, relevance is often (but not always) irrelevant.
 
 ## Sorting by URL Parameters

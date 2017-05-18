@@ -1,5 +1,3 @@
-# Indexing in SearchPress
-
 ## Bulk Indexing
 
 When you first activate SearchPress, you need to index your content. That is to say, you need to send all your content to Elasticsearch. There are two ways to do this: via the WordPress Admin or via [WP-CLI](http://wp-cli.org/).

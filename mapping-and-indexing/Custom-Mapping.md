@@ -1,5 +1,3 @@
-# Custom Mapping
-
 SearchPress' default mapping is a reasonable and very flexible default. You'll be surprised how much you can do with it out-of-the-box. Fortunately, if you do need to customize anything like [the analyzer](Analyzers in SearchPress), or add fields like the example below, it's a trivial task.
 
 ## Store Search (2 of 3)
