@@ -1,6 +1,6 @@
-**[[Home]] > [[Tips & Tricks]]**
+**[[Home]] > [Tips & Tricks](Tips-Tricks)**
 
-1. [Overview](Tips & Tricks)
+1. [Overview](Tips-Tricks)
 2. [[Searching Posts by Co-Authors Plus Authors]]
 3. [[Adding Co-Authors Plus Author Profiles to Search Results]]
 4. [[Indexing Content for a Different Domain]]
