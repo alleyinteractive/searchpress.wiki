@@ -34,7 +34,7 @@ Here are the possible fields you can sort by using the `sp_search_wp_query_args`
 * `id` (`post_id`)
 * `author` (author ID, `post_author.user_id`)
 * `name` (not analyzed, `post_name.raw`)
-* `title` (not analyzed, `post_title.raw` -- [use sparingly](#Performance-Considerations))
+* `title` (not analyzed, `post_title.raw` -- [use sparingly](#performance-considerations))
 * `menu_order`
 * `parent` (`post_parent`)
 

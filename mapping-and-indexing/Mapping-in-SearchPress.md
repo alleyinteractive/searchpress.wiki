@@ -14,7 +14,7 @@ This mapping allows SearchPress to query almost everything `WP_Query` can query.
 * `post_status`: string (not analyzed)
 * `post_name`: string (analyzed)
 	* `post_name.raw`: string (not analyzed)
-* `post_parent`: long ([See Parent below](#Parent))
+* `post_parent`: long ([See Parent below](#parent))
 * `parent_status`: string (not analyzed)
 * `post_type`: string (analyzed)
 	* `post_type.raw`: string (not analyzed)
@@ -22,7 +22,7 @@ This mapping allows SearchPress to query almost everything `WP_Query` can query.
 * `post_password`: string (not analyzed)
 * `menu_order`: integer
 * `permalink`: string (analyzed)
-* `post_author`: object ([See Author below](#Author))
+* `post_author`: object ([See Author below](#author))
 	* `post_author.user_id`: long
 	* `post_author.display_name`: string (analyzed)
 	* `post_author.login`: string (not analyzed)
@@ -79,13 +79,13 @@ This mapping allows SearchPress to query almost everything `WP_Query` can query.
 	* `post_modified_gmt.day_of_year`: short
 	* `post_modified_gmt.seconds_from_day`: integer
 	* `post_modified_gmt.seconds_from_hour`: short
-* `terms.*`: object ([See Terms below](#Terms))
+* `terms.*`: object ([See Terms below](#terms))
 	* `terms.*.name`: string (analyzed)
 	* `terms.*.name.raw`: string (not analyzed)
 	* `terms.*.term_id`: long
 	* `terms.*.parent`: long
 	* `terms.*.slug`: string (not analyzed)
-* `post_meta.*`: object ([See Meta below](#Meta))
+* `post_meta.*`: object ([See Meta below](#meta))
 	* `post_meta.*.value`: string (analyzed)
 	* `post_meta.*.raw`: string (not analyzed)
 	* `post_meta.*.long`: long
