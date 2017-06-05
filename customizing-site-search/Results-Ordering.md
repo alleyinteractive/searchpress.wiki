@@ -36,7 +36,7 @@ Here are the possible fields you can sort by using the `sp_search_wp_query_args`
 * `menu_order`
 * `parent` (`post_parent`)
 
-If you need to search by any other field, you must use the `wp_search_query_args`. Here is a simple example of doing so:
+If you need to search by any other field, you must use the `sp_search_query_args` filter to modify the raw Elasticsearch DSL. Here is a simple example of doing so:
 
 ```php
 add_filter( 'sp_search_query_args', function( $es_args ) {
