@@ -6,4 +6,4 @@
 
 ## Configuration
 
-Once you activate SearchPress, a message will pop up saying that "SearchPress needs to be configured and synced before you can use it," along with a link to the settings page. When you go to that page, you'll see that the first thing you need is the URL for an Elasticsearch server (by default, this is http://localhost:9200/). In order to know what URL to put there, you need to first [[Get Elasticsearch Up and Running]].
+Once you activate SearchPress, a message will pop up saying that "SearchPress needs to be configured and synced before you can use it," along with a link to the settings page. When you go to that page, you'll see that the first thing you need is the URL for an Elasticsearch server (by default, this is http://localhost:9200). In order to know what URL to put there, you need to first [[Get Elasticsearch Up and Running]].
