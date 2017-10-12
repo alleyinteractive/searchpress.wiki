@@ -14,20 +14,9 @@ add_action( 'init', function() {
 	    $wp_post_types['guest-author']->exclude_from_search = false;
 	}
 }, 15 );
-
-/**
- * Include the guest-author post type to the indexed post types. You may
- * have to reindex your site if you already indexed and have existing
- * guest authors.
- *
- * Note: this will not be necessary in a future version.
- * {@see https://github.com/alleyinteractive/searchpress/issues/16}
- */
-add_filter( 'searchpress_index_loop_args', function( $args ) {
-	$args['post_type'][] = 'guest-author';
-	return $args;
-} );
 ```
+
+You will have to reindex your site if it's already indexed and has existing guest authors.
 
 At this point, the guest authors should show up in our search results just fine. We just need to do a little template work to link to the posts page and display the bio. Of course, this will vary based on your theme, but if you started with underscores, it might look like this:
 
