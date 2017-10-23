@@ -13,7 +13,7 @@ To set the `Authorization` header, you would simply modify `SP_API()->request_de
 Here is an example of a very common task, setting the Authorization header to communicate with an Elasticsearch server protected by basic authentication:
 
 ```php
-add_action( 'searchpress_loaded', function() {
+add_action( 'after_setup_theme', function() {
 	SP_API()->request_defaults['headers']['Authorization'] = 'Basic ' . base64_encode( 'username:password' );
 }
 ```
