@@ -15,7 +15,7 @@ Here is an example of a very common task, setting the Authorization header to co
 ```php
 add_action( 'after_setup_theme', function() {
 	SP_API()->request_defaults['headers']['Authorization'] = 'Basic ' . base64_encode( 'username:password' );
-}
+} );
 ```
 
 Keep in mind that this will manipulate all SearchPress requests in every environment this code exists. If your local, staging, test, and production environments use different Elasticsearch servers with different authentication, you'll need to add logic to determine the environment and set the headers accordingly.
