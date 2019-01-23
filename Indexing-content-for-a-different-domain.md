@@ -1,10 +1,12 @@
 SearchPress uses the `site_url` field to organize indexes, so that two environments can use the same ES endpoint without conflict. Sometimes, you may not want to store the index by domain, or you may want to store the index for a domain different from the current one, like when you're preparing for launch and the production environment's pre-launch domain doesn't match the post-launch domain.
 
-Changing the `index` name in SearchPress couldn't be much easer, simply set `SP_API()->index` to whatever you want. Be careful with this that all environments don't use the same index. In this example, we'll hook into the `searchpress_loaded` action to ensure that everything exists for this, and we'll use a fictitious function that we'll assume returns the current environment, like `'production'` or `'staging'`:
+Changing the `index` name in SearchPress couldn't be much easer, simply set `SP_API()->index` to whatever you want. Be careful with this that all environments don't use the same index. In this example, we'll hook into the `after_setup_theme` action to ensure that everything exists for this, and we'll use a fictitious function that we'll assume returns the current environment, like `'production'` or `'staging'`:
 
 ```php
-add_action( 'searchpress_loaded', function() {
-	SP_API()->index = my_get_environment();
+add_action( 'after_setup_theme', function() {
+	if ( class_exists( 'SP_API' ) ) {
+		SP_API()->index = my_get_environment();
+	}
 } );
 ```
 
