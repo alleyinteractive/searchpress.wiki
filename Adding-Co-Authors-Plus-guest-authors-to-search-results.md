@@ -8,12 +8,15 @@ First, we need to tell SearchPress to index these posts, and we need to modify t
 /**
  * Change the "exclude_from_search" value on the guest-author post type.
  */
-add_action( 'init', function() {
-	global $wp_post_types;
-	if ( ! empty( $wp_post_types['guest-author'] ) ) {
-	    $wp_post_types['guest-author']->exclude_from_search = false;
+add_action( 'register_post_type_args', function( array $args, string $name ): array {
+	if ( 'guest-author' !== $name ) {
+		return $args;
 	}
-}, 15 );
+
+	$args['exclude_from_search'] = false;
+
+	return $args;
+} );
 ```
 
 You will have to reindex your site if it's already indexed and has existing guest authors.
