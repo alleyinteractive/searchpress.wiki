@@ -1,3 +1,9 @@
-## Tips & Tricks
+**SearchPress Documentation**
 
-* [[Adding Co-Authors Plus guest authors to search results]]
+1. [[Getting Started]]
+2. [[Mapping and Indexing]]
+3. [[Customizing Site Search]]
+4. [[Beyond Site Search]]
+5. [[Advanced Topics]]
+6. [[Troubleshooting]]
+7. [Tips & Tricks](Tips-Tricks)
