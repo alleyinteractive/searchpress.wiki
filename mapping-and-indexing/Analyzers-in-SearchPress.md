@@ -1,7 +1,5 @@
 The default analyzer in SearchPress uses the standard tokenizer, set to English, with the following token filters (in order):
 
-* `standard`
-	- This no longer has an effect and will be removed in a future release.
 * `sp_word_delimiter`, an instance of `word_delimeter` which preserves the original.
 	- This will split words into subwords at logical breaks, like hyphes, case changes, etc. This will split a word like "WordPress" into "Word Press" (as well as preserve the original). Without this, an article about WordPress wouldn't return in a search for "word press".
 * `lowercase`
