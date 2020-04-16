@@ -39,16 +39,43 @@ When a post or attachment is created or updated, it is automatically synced to E
 
 SearchPress prepares a post for indexing by populating an object of the class `SP_Post`. The `SP_Post` object is very flexible and allows you to alter any of the data prior to indexing.
 
+### Indexing Post Meta
+
+In early versions of SearchPress, SearchPress would index almost all post meta with the post. Starting in the 0.4 release, SearchPress only indexes the post meta that it is explicitly told to index. Further, it only indexes post meta in the _data types_ that a site's developer plans to use. The principal reason behind this change is performance, and to prevent ["mappings explosion"](https://www.elastic.co/guide/en/elasticsearch/reference/master/mapping.html#mapping-limit-settings).
+
+Data type casting will only be attempted for a key if the opt-in callback specifies that type for the key in question (see example below for the full list of possible types). However, the data type will still only be indexed if the type casting is successful. For example, attempting to index the meta value `"WordPress"` as a `long` would fail, since it is not a numeric value. This failure is silent, for better or worse, but type casting is overall quite forgiving.
+
+If a meta key is allowed to be indexed, the meta value will _always_ be indexed as an unanalyzed string (`post_meta.*.raw`) and that type need not be specified. This is primarily for compatibility with [ES_WP_Query](https://github.com/alleyinteractive/es-wp-query), which depends on that key in `EXISTS` queries, among others.
+
+#### How to index post meta
+
+```php
+add_filter(
+    'sp_post_allowed_meta',
+    function( $allowed_meta ) {
+        // Tell SearchPress to index 'some_meta_key' post meta when encountered.
+        $allowed_meta['some_meta_key'] = [
+            'value',    // Index as an analyzed string.
+            'boolean',  // Index as a boolean value.
+            'long',     // Index as a "long" (integer).
+            'double',   // Index as a "double" (floating point number).
+            'date',     // Index as a GMT date-only value in the format Y-m-d.
+            'datetime', // Index as a GMT datetime value in the format Y-m-d H:i:s.
+            'time',     // Index as a GMT time-only value in the format H:i:s.
+        ];
+        return $allowed_meta;
+    }
+);
+```
+
 ### Actions and Filters
 
 Here are some of the actions and filters available for customization in `SP_Post`:
 
 **Filters:**
 
-* **`sp_post_ignored_postmeta`** Filter the meta keys SearchPress should ignore.
-	* _array_ `$meta_keys` The post meta keys that should not be indexed in Elasticsearch. By default, this contains private core meta like `_edit_lock`, `_edit_last`, etc.
-* **`sp_post_indexable_meta`** Filter the post meta to be indexed before type casting.
-	* _array_ `$meta` The meta to be indexed, as `'meta_key' => array( 'value_1', 'value_2', ... )`
+* **`sp_post_allowed_meta`** Filter which post meta should be indexed and the data types it should be cast to.
+	* _array_ `$meta` The meta to be indexed, as `'meta_key' => (array) $data_types`. See above docs on [how to index post meta](#how-to-index-post-meta)
 	* _integer_ `$post_id` The ID of the current post.
 * **`sp_post_pre_index`** Filter the data that will be sent to Elasticsearch immediately before converting it to JSON.
 	* _array_ `$data` The data to be indexed. See [[Mapping in SearchPress]] for a rundown of the data.
