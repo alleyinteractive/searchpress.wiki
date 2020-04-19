@@ -2,60 +2,71 @@
 
 ## Default Mapping
 
-When you send a document to Elasticsearch, Elasticsearch needs to know how to index the data in that document. As noted in [[Indexing 101]], a text field is treated differently from a date field, a numeric field, etc. One string field may be body copy for an article and another may be a cryptographic hash. By default, Elasticsearch will try to logically interpret any data sent to it. For instance, if it sees a new field containing numeric data, it will treat that field as a number. If it sees a date, it will set that field as a date in the given format.
+When you send a document to Elasticsearch, Elasticsearch needs to know how to index the data in that document. As noted in [[ES Indexing 101]], a text field is treated differently from a date field, a numeric field, etc. One string field may be body copy for an article and another may be a cryptographic hash. By default, Elasticsearch will try to logically interpret any data sent to it. For instance, if it sees a new field containing numeric data, it will treat that field as a number. If it sees a date, it will set that field as a date in the given format.
 
 Let's look at this in action. To index a document, you send it as JSON using the HTTP verb `PUT`, and you specify the index, document type, and optionally a document ID in the URL:
 
-**Request: `PUT /futurama/character/2`**
+**Request: `PUT /futurama-characters/2`**
 ```json
 {
-	"name": "Hubert J. Farnsworth",
-	"title": "Professor",
-	"birthday": "2841-04-09"
+  "name": "Hubert J. Farnsworth",
+  "title": "Professor",
+  "birthday": "2841-04-09"
 }
 ```
 
 **Response**
 ```json
 {
-	"_index": "futurama",
-	"_type": "character",
-	"_id": "2",
-	"_version": 1,
-	"_shards": {
-		"total": 2,
-		"successful": 1,
-		"failed": 0
-	},
-	"created": true
+  "_index": "futurama-characters",
+  "_type": "_doc",
+  "_id": "2",
+  "_version": 1,
+  "result": "created",
+  "_shards": {
+    "total": 2,
+    "successful": 1,
+    "failed": 0
+  },
+  "_seq_no": 1,
+  "_primary_term": 1
 }
 ```
 
 Now if we query for the mapping, we'll see what Elasticsearch did with it:
 
-**Request: `GET /futurama/character/_mapping`**
+**Request: `GET /futurama-characters/_mapping`**
 
 **Response**
 ```json
 {
-	"futurama": {
-		"mappings": {
-			"character": {
-				"properties": {
-					"birthday": {
-						"type": "date",
-						"format": "strict_date_optional_time||epoch_millis"
-					},
-					"name": {
-						"type": "string"
-					},
-					"title": {
-						"type": "string"
-					}
-				}
-			}
-		}
-	}
+  "futurama-characters": {
+    "mappings": {
+      "properties": {
+        "birthday": {
+          "type": "date"
+        },
+        "name": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "title": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -63,45 +74,51 @@ Elasticsearch correctly interpreted `birthday` as a date, and `name` and `title`
 
 ## Custom Mapping
 
-Here's an example request to add a custom mapping:
+Here's an example request to add a custom mapping. First, we'll clear out the existing index and mapping:
 
-**Request: `PUT /futurama`
+**Request: `DELETE /futurama-characters`
+
+**Response**:
 ```json
-"mappings": {
-	"character": {
-		"properties": {
-			"birthday": {
-				"type": "date",
-				"format": "yyyy-MM-dd"
-			},
-			"name": {
-				"type": "string"
-			},
-			"title": {
-				"type": "string"
-			},
-			"species": {
-				"type": "string"
-			},
-			"serial_number": {
-				"type": "string"
-				"index": "not_analyzed"
-			}
-		}
-	}
+{
+  "acknowledged": true
 }
 ```
 
-In our custom mapping, we made the `birthday` field a bit more restricted, we added two new fields, and for one of the fields (`serial_number`), we chose not to analyze it. As discussed in [[Indexing 101]], there will be lots of times we choose not to analyze strings, and a serial number is a good example: when you search for a serial number, you will probably only ever want to search by an exact value.
+**Request: `PUT /futurama-characters`
+```json
+{
+  "mappings": {
+    "properties": {
+      "birthday": {
+        "type": "date",
+        "format": "yyyy-MM-dd"
+      },
+      "name": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text"
+      },
+      "species": {
+        "type": "text"
+      },
+      "serial_number": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+```
+
+In our custom mapping, we made the `birthday` field a bit more restricted, we added two new fields, and for one of the fields (`serial_number`), we chose not to analyze it. As discussed in [[ES Indexing 101]], there will be times we choose not to analyze strings, and a serial number is a good example: when you search for a serial number, you will probably only ever want to search by an exact value.
 
 
 ## Field Types
 
 When setting the field's `type` in the mapping, you have lots of options. See [Mapping Types](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html) in the official Elasticsearch documentation for a full reference. Here are some important things to keep in mind:
 
-* The most important argument is `index`; think about how your data will be queried and if you'll be running aggregations against the field
 * [Multi-fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/multi-fields.html) add a lot of flexibility; for instance, you can have a field be both analyzed (for searching) and not analyzed (for aggregations and sorting)
-* If you've enabled the `_all` field, `include_in_all` is `true` by default
 * For numbers, pick the smallest type which is enough for your use-case, but be sure you have room for growth and use a `scaled_float` instead of a `float` when possible
 
 
@@ -110,4 +127,3 @@ When setting the field's `type` in the mapping, you have lots of options. See [M
 * [Mapping Docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html)
 * [Field Datatypes](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html)
 * [PUT Mapping API](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-put-mapping.html)
-* [Getting Started: Mapping & Analysis](https://www.elastic.co/guide/en/elasticsearch/guide/current/mapping-analysis.html), from _Elasticsearch: The Definitive Guide_
