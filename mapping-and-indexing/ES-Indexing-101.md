@@ -1,15 +1,15 @@
-# Elasticsearch Indexing 101
+**_Note: This document is written for Elasticsearch 7.x and might not be compatible with earlier versions._**
 
 Indexing content in Elasticsearch is the process of storing that content, and processing it to make it usable. Let's index a document to see how this works:
 
 **Request: `PUT /futurama-characters/_doc/1`**
 ```json
 {
-	"name": "Bender Bending Rodríguez",
-	"nickname": "Bender",
-	"title": "Bending Unit 22",
-	"birthday": "2841-04-09",
-	"species": "robot"
+  "name": "Bender Bending Rodríguez",
+  "nickname": "Bender",
+  "title": "Bending Unit 22",
+  "birthday": "2841-04-09",
+  "species": "robot"
 }
 ```
 
