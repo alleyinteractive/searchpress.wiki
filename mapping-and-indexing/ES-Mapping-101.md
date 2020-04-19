@@ -1,4 +1,4 @@
-# Elasticsearch Mapping 101
+**_Note: This document is written for Elasticsearch 7.x and might not be compatible with earlier versions._**
 
 ## Default Mapping
 
