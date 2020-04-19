@@ -16,27 +16,33 @@ One of the more common things you might want to customize is the analyzer that S
 Let's say you want to add synonyms for commonly misspelled words or words with alternate spellings, like "barbecue". It can also be spelled "barbeque" and is commonly abbreviated "bbq". Here's how we would map those all to the same word:
 
 ```php
-add_filter( 'sp_config_mapping', function( $mapping ) {
-	// Define a new filter named 'my_synonyms'.
-	$mapping['settings']['analysis']['filter']['my_synonyms'] = array(
-		'type' => 'synonym',
-		'synonyms' => array(
-			// index barbeque and bbq as "barbecue".
-			'barbeque,bbq => barbecue',
-		),
-	);
+add_filter(
+   'sp_config_mapping',
+   function( $mapping ) {
+   	// Define a new filter named 'my_synonyms'.
+   	$mapping['settings']['analysis']['filter']['my_synonyms'] = array(
+   		'type' => 'synonym',
+   		'synonyms' => array(
+   			// index barbeque and bbq as "barbecue".
+   			'barbeque,bbq => barbecue',
+   		),
+   	);
 
-	// Add the custom filter to the analyzer's filters array.
-	$mapping['settings']['analysis']['analyzer']['default']['filter'][] = 'my_synonyms';
+   	// Add the custom filter to the analyzer's filters array.
+   	$mapping['settings']['analysis']['analyzer']['default']['filter'][] = 'my_synonyms';
 
-	return $mapping;
-} );
+   	return $mapping;
+   }
+);
 
-add_filter( 'sp_map_version', function( $version ) {
-	// The value you add doesn't matter, but only change it when you change your
-	// mapping customizations.
-	return $version + 0.0001;
-} );
+add_filter(
+   'sp_map_version',
+   function( $version ) {
+   	// The value you add doesn't matter, but only change it when you change your
+   	// mapping customizations.
+   	return $version + 0.0001;
+   }
+);
 ```
 
 ### Importance of Filter Order
@@ -46,37 +52,37 @@ If we test our new synonym filter by adding a new post containing the string "BB
 **Request: `POST /sample-domain.com/_analyze`**
 ```json
 {
-    "field": "post.post_content",
-    "text": "barbecue barbeque BBQ"
+  "field": "post.post_content",
+  "text": "barbecue barbeque BBQ"
 }
 ```
 
 **Response**
 ```json
 {
-   "tokens": [
-      {
-         "token": "barbecu",
-         "start_offset": 0,
-         "end_offset": 8,
-         "type": "<ALPHANUM>",
-         "position": 0
-      },
-      {
-         "token": "barbequ",
-         "start_offset": 9,
-         "end_offset": 17,
-         "type": "<ALPHANUM>",
-         "position": 1
-      },
-      {
-         "token": "barbecue",
-         "start_offset": 18,
-         "end_offset": 21,
-         "type": "SYNONYM",
-         "position": 2
-      }
-   ]
+  "tokens": [
+    {
+      "token": "barbecu",
+      "start_offset": 0,
+      "end_offset": 8,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "barbequ",
+      "start_offset": 9,
+      "end_offset": 17,
+      "type": "<ALPHANUM>",
+      "position": 1
+    },
+    {
+      "token": "barbecue",
+      "start_offset": 18,
+      "end_offset": 21,
+      "type": "SYNONYM",
+      "position": 2
+    }
+  ]
 }
 ```
 
@@ -87,61 +93,64 @@ When we added the filter, we appended it to the end of the filter list. Filters 
 There are two possible solutions here, you can update your synonym list to contain the tokenized words "barbequ" and "barbecu", or you can reorder the filters. We suggest the latter approach, so let's update the code to do that:
 
 ```php
-add_filter( 'sp_config_mapping', function( $mapping ) {
-	// Define a new filter named 'my_synonyms'.
-	$mapping['settings']['analysis']['filter']['my_synonyms'] = array(
-		'type' => 'synonym',
-		'synonyms' => array(
-			'barbeque,bbq => barbecue',
-		),
-	);
+add_filter(
+   'sp_config_mapping',
+   function( $mapping ) {
+   	// Define a new filter named 'my_synonyms'.
+   	$mapping['settings']['analysis']['filter']['my_synonyms'] = array(
+   		'type' => 'synonym',
+   		'synonyms' => array(
+   			'barbeque,bbq => barbecue',
+   		),
+   	);
 
-	// Keep the code clean by creating a reference variable to the array key.
-	$filter =& $mapping['settings']['analysis']['analyzer']['default']['filter'];
+   	// Keep the code clean by creating a reference variable to the array key.
+   	$filter =& $mapping['settings']['analysis']['analyzer']['default']['filter'];
 
-	// Instead of adding the filter at a static index, we'll add it immediately
-	// before the Snowball filter. This way, if a filter gets added or removed,
-	// our filter will still be in the right position.
-	$snowball_pos = array_search( 'sp_snowball', $filter );
-	if ( $snowball_pos ) {
-		// Insert immediately before the Snowball filter.
-		array_splice( $filter, array_search( 'sp_snowball', $filter ), 0, array( 'my_synonyms' ) );
-	} else {
-		// If we didn't find the Snowball filter, simply append the filter.
-		$filter[] = 'my_synonyms';
-	}
+   	// Instead of adding the filter at a static index, we'll add it immediately
+   	// before the Snowball filter. This way, if a filter gets added or removed,
+   	// our filter will still be in the right position.
+   	$snowball_pos = array_search( 'sp_snowball', $filter );
+   	if ( $snowball_pos ) {
+   		// Insert immediately before the Snowball filter.
+   		array_splice( $filter, array_search( 'sp_snowball', $filter ), 0, array( 'my_synonyms' ) );
+   	} else {
+   		// If we didn't find the Snowball filter, simply append the filter.
+   		$filter[] = 'my_synonyms';
+   	}
 
-	return $mapping;
-} );
+   	return $mapping;
+   }
+);
 ```
 
 When we test this again using the Analyze API, we'll see we get back what we expect:
 
 ```json
 {
-   "tokens": [
-      {
-         "token": "barbecu",
-         "start_offset": 0,
-         "end_offset": 8,
-         "type": "<ALPHANUM>",
-         "position": 0
-      },
-      {
-         "token": "barbecu",
-         "start_offset": 9,
-         "end_offset": 17,
-         "type": "SYNONYM",
-         "position": 1
-      },
-      {
-         "token": "barbecu",
-         "start_offset": 18,
-         "end_offset": 21,
-         "type": "SYNONYM",
-         "position": 2
-      }
-   ]
+  "tokens": [
+    {
+      "token": "barbecu",
+      "start_offset": 0,
+      "end_offset": 8,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "barbecu",
+      "start_offset": 9,
+      "end_offset": 17,
+      "type": "SYNONYM",
+      "position": 1
+    },
+    {
+      "token": "barbecu",
+      "start_offset": 18,
+      "end_offset": 21,
+      "type": "SYNONYM",
+      "position": 2
+    }
+  ]
 }
 ```
 

@@ -75,7 +75,7 @@ This is a trivial example, but it illustrates some interesting things. For start
 
 ## Analyzed vs. Not Analyzed
 
-The most important characteristic of a field when it is indexed is whether or not it is analyzed. A field which is not analyzed stores the exact value, be it an exact string of text, a number, a date, etc. An analyzed string on the other hand is manipulated and broken down into tokens, and when we search against that field, we're really searching against the individual tokens. For instance, the name "Bender" might be lowercased, so a search for "bender" would match (similarly, the search keyword needs to be lowercased, which we'll cover in [[Analyzers]]). If you store "Bender" without analyzing it, a search for "bender" or "BENDER" would not find that document. Analyzers can perform a variety of actions against content, like ascii-folding (converting UTF characters like é and ü into their ASCII-equivalents like e and u), stemming (converting words like "bender", "bends", and "bending" all into "bend"), and more. See [[Analyzers]] for more information.
+The most important characteristic of a field when it is indexed is whether or not it is analyzed. A field which is not analyzed stores the exact value, be it an exact string of text, a number, a date, etc. An analyzed string on the other hand is manipulated and broken down into tokens, and when we search against that field, we're really searching against the individual tokens. For instance, the name "Bender" might be lowercased, so a search for "bender" would match (similarly, the search keyword needs to be lowercased. If you store "Bender" without analyzing it, a search for "bender" or "BENDER" would not find that document. Analyzers can perform a variety of actions against content, like ascii-folding (converting UTF characters like é and ü into their ASCII-equivalents like e and u), stemming (converting words like "bender", "bends", and "bending" all into "bend"), and more. See [the Elasticsearch docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html) for more information.
 
 ## Inverted index
 
@@ -83,8 +83,8 @@ Content is stored in an inverted index in Elasticsearch. Instead of having a lis
 
 ## Further Reading
 
-* [Data in: documents and indices](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/documents-indices.html)
-* [Information out: search and analyze](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/search-analyze.html)
-* [Index Some Documents](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/getting-started-index.html)
-* [Start Searching](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/getting-started-search.html)
-* [Text Analysis](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/analysis.html)
+* [Data in: documents and indices](https://www.elastic.co/guide/en/elasticsearch/reference/current/documents-indices.html)
+* [Information out: search and analyze](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-analyze.html)
+* [Index Some Documents](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started-index.html)
+* [Start Searching](https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started-search.html)
+* [Text Analysis](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html)
