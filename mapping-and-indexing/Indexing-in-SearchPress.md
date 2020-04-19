@@ -9,23 +9,26 @@ SearchPress provides a tool to sync content under **Tools &rarr; SearchPress**. 
 If you need to increase or decrease the bulk indexing size, you can do so in your theme (or a plugin) using the following example:
 
 ```php
-add_action( 'searchpress_loaded', function() {
-	// Decrease cron bulk indexing size to 250.
-	SP_Sync_Meta()->bulk = 250;
-} );
+add_action(
+	'searchpress_loaded',
+	function() {
+		// Decrease cron bulk indexing size to 250.
+		SP_Sync_Meta()->bulk = 250;
+	}
+);
 ```
 
 ### Syncing via WP-CLI
 
 If you have WP-CLI installed, SearchPress automatically registers a command to perform various tasks like syncing your content. This is the preferred method for syncing content if you have more than a thousand posts in your site.
 
-To run a full sync on your content, the command would be:
+To remove any extant data, add the mapping from scratch, and run a full sync on your content, the command would be:
 
 ```
 wp searchpress index --flush --put-mapping
 ```
 
-This will delete the current index if there is one (`--flush`), add the mapping (`--put-mapping`), and index all content. This will sync your content in batches of 2,000 by default, but you can control the batch size by setting the bulk flag, e.g. `--bulk=1000`. We found 2,000 to be a good default, but you may find that increasing or decreasing this will produce better results for your specific content. The command will report on its progress and try to estimate how much longer is left based on the overall average velocity.
+This will delete the current index if there is one (`--flush`), add the mapping (`--put-mapping`), and index all content. This will sync your content in batches of 2,000 by default, but you can control the batch size by setting the bulk flag, e.g. `--bulk=1000`. We found 2,000 to be a good default, but you may find that increasing or decreasing this will produce better results for your specific content. Too many at a time and you might have size issues (either in memory in PHP or the size of the payload going to ES); too few at a time and the HTTP overhead might prevent indexing from being as fast as it could be. The command will report on its progress and try to estimate how much longer is left based on the overall average velocity.
 
 **Domain**
 
