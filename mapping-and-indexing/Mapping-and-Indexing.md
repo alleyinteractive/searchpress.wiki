@@ -11,6 +11,8 @@ In this section, we'll learn how all this works in SearchPress, what SearchPress
 
 ### From _Elasticsearch: The Definitive Guide_
 
+This is severely outdated, but still covers the fundamentals better than the reference docs. Pay attention to the concepts, ignore the specific syntax.
+
 * [Mapping & Analysis](https://www.elastic.co/guide/en/elasticsearch/guide/current/mapping-analysis.html)
 * [Exact Values Versus Full Text](https://www.elastic.co/guide/en/elasticsearch/guide/current/_exact_values_versus_full_text.html)
 * [Inverted Index](https://www.elastic.co/guide/en/elasticsearch/guide/current/inverted-index.html)
